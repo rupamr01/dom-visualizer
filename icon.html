@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 512px;
+    width: 512px;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+    overflow: hidden;
+}
+
+.icon-container {
+    position: relative;
+    width: 512px;
+    height: 512px;
+}
+
+/* Glass background circle */
+.glass-bg {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    left: 56px;
+    top: 56px;
+    background: linear-gradient(135deg, rgba(13, 202, 240, 0.15) 0%, rgba(255, 138, 0, 0.15) 100%);
+    border-radius: 50%;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+                inset 0 0 60px rgba(255, 255, 255, 0.1);
+}
+
+/* Tree structure */
+.tree-line {
+    position: absolute;
+    background: linear-gradient(90deg, #0dcaf0 0%, #ff8a00 100%);
+    box-shadow: 0 0 10px rgba(13, 202, 240, 0.6);
+}
+
+.line-vertical {
+    width: 4px;
+    height: 120px;
+    left: 254px;
+    top: 140px;
+}
+
+.line-h1 {
+    width: 80px;
+    height: 4px;
+    left: 174px;
+    top: 258px;
+}
+
+.line-h2 {
+    width: 80px;
+    height: 4px;
+    left: 258px;
+    top: 258px;
+}
+
+.line-h3 {
+    width: 80px;
+    height: 4px;
+    left: 342px;
+    top: 258px;
+}
+
+.line-v1 {
+    width: 4px;
+    height: 60px;
+    left: 174px;
+    top: 260px;
+}
+
+.line-v2 {
+    width: 4px;
+    height: 60px;
+    left: 254px;
+    top: 260px;
+}
+
+.line-v3 {
+    width: 4px;
+    height: 60px;
+    left: 334px;
+    top: 260px;
+}
+
+/* HTML Tags */
+.tag {
+    position: absolute;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, rgba(13, 202, 240, 0.9) 0%, rgba(0, 150, 199, 0.9) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 4px 20px rgba(13, 202, 240, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+.tag-root {
+    left: 210px;
+    top: 100px;
+    background: linear-gradient(135deg, rgba(255, 138, 0, 0.9) 0%, rgba(255, 100, 0, 0.9) 100%);
+    box-shadow: 0 4px 20px rgba(255, 138, 0, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.tag-child1 {
+    left: 130px;
+    top: 320px;
+    font-size: 16px;
+}
+
+.tag-child2 {
+    left: 220px;
+    top: 320px;
+    font-size: 16px;
+}
+
+.tag-child3 {
+    left: 300px;
+    top: 320px;
+    font-size: 16px;
+}
+
+/* Background code symbols */
+.code-symbol {
+    position: absolute;
+    color: rgba(13, 202, 240, 0.15);
+    font-family: 'Consolas', monospace;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.symbol1 { left: 40px; top: 60px; }
+.symbol2 { left: 420px; top: 100px; }
+.symbol3 { left: 50px; top: 400px; }
+.symbol4 { left: 400px; top: 380px; }
+
+/* Connection dots */
+.dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, #0dcaf0 0%, #ff8a00 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(13, 202, 240, 0.8);
+}
+
+.dot1 { left: 250px; top: 136px; }
+.dot2 { left: 250px; top: 256px; }
+.dot3 { left: 170px; top: 256px; }
+.dot4 { left: 330px; top: 256px; }
+
+/* Shine effect */
+.shine {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    left: 100px;
+    top: 80px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(20px);
+}
+</style>
+</head>
+<body>
+<div class="icon-container">
+    <!-- Glass background -->
+    <div class="glass-bg"></div>
+    
+    <!-- Shine effect -->
+    <div class="shine"></div>
+    
+    <!-- Background code symbols -->
+    <div class="code-symbol symbol1">&lt;/&gt;</div>
+    <div class="code-symbol symbol2">{ }</div>
+    <div class="code-symbol symbol3">&lt;div&gt;</div>
+    <div class="code-symbol symbol4">[ ]</div>
+    
+    <!-- Tree lines -->
+    <div class="tree-line line-vertical"></div>
+    <div class="tree-line line-h1"></div>
+    <div class="tree-line line-h2"></div>
+    <div class="tree-line line-h3"></div>
+    <div class="tree-line line-v1"></div>
+    <div class="tree-line line-v2"></div>
+    <div class="tree-line line-v3"></div>
+    
+    <!-- Connection dots -->
+    <div class="dot dot1"></div>
+    <div class="dot dot2"></div>
+    <div class="dot dot3"></div>
+    <div class="dot dot4"></div>
+    
+    <!-- HTML Tags -->
+    <div class="tag tag-root">&lt;html&gt;</div>
+    <div class="tag tag-child1">&lt;head&gt;</div>
+    <div class="tag tag-child2">&lt;body&gt;</div>
+    <div class="tag tag-child3">&lt;div&gt;</div>
+</div>
+</body>
+</html>
